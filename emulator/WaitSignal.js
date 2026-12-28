@@ -1,5 +1,5 @@
 /***********************************************************************
-* retro-1620/emulator WaitSignal.js
+* retro-g15/emulator WaitSignal.js
 ************************************************************************
 * Copyright (c) 2025, Paul Kimpel.
 * Licensed under the MIT License, see

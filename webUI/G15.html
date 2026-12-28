@@ -68,7 +68,7 @@
 </div>
 
 <audio id=SystemBell preload=auto
-       src="resources/bell.mp3" type="audio/mpeg"></audio>
+       src="./resources/bell.mp3" type="audio/mpeg"></audio>
 <audio id=SystemClick preload=auto
        src="resources/click1.mp3" type="audio/mpeg"></audio>
 
@@ -96,7 +96,7 @@
                             title="Save as .ptr format (binary reversed)"
                             >Save<br>PTR</button>&nbsp;
                     <button id=PTExtractBtn type=button
-                            title="Extraact tape image as text to a new window"
+                            title="Extract tape image as text to a new window"
                             >Extract</button>&nbsp;
                     <button id=PTClearBtn type=button>Clear</button>&nbsp;
                     <button id=PTCloseBtn type=button>Close</button>
@@ -106,7 +106,6 @@
             <div id=PaperTapeReader>
                 <div id=PRCaption class=caption>READER</div>
 
-                <div id=PRRewindCaption class=caption>REWIND</div>
                 <select id=PRFormatSelect>
                     <option value=Auto selected>Auto
                     <option value=.pti         >.pti
@@ -114,7 +113,6 @@
                     <option value=.pt          >.pt
                 </select>
                 <input id=PRFileSelector type=file size=40 multiple>
-                <div id=PRRewindBtn class=blackButton3></div>
                 <div id=PRUnloadCaption class=caption>UNLOAD</div>
                 <div id=PRUnloadBtn class=blackButton3></div>
                 <meter id=PRTapeSupplyBar min=0 max=100 value=0

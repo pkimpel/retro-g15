@@ -28,7 +28,7 @@ class Typewriter {
     static invKeyFlashTime = 150;       // keyboard lock flash time, ms
     static maxScrollLines = 10000;      // max lines retained in "paper" area
     static maxCols = 255;               // maximum number of columns per line
-    static defaultTOMRate = 8.6*10;     // default max Type-O-Matic input rate
+    static defaultTOMRate = 8.6;        // default max Type-O-Matic input rate, cps
 
     static commentRex = /#[^\x0D\x0A]*/g;
     static newLineRex = /[\x0D\x0A\x0C]+/g;
@@ -104,7 +104,6 @@ class Typewriter {
         /* Initializes (and if necessary, creates) the typewriter unit state */
 
         this.busy = false;              // typewriter is busy with input
-        this.ready = true;              // typewriter is ready for output
         this.printerLine = 0;
         this.printerCol = 0;
 
@@ -199,7 +198,11 @@ class Typewriter {
         case "U": case "V": case "W": case "X": case "Y": case "Z":
         case "u": case "v": case "w": case "x": case "y": case "z":
             this.printChar(key);
-            result = await p.receiveKeyboardCode(IOCodes.ioCodeFilter[key.charCodeAt(0) & 0x7F]);
+            result = await p.receiveKeyboardCode(IOCodes.ioCodeFilter[key.charCodeAt(0)]);
+            break;
+        case "L": case "l":             // accept "L", "l" as synonyms for "1"
+            this.printChar(key);
+            result = await p.receiveKeyboardCode(IOCodes.ioCodeFilter[("1").charCodeAt(0)]);
             break;
         case "A": case "a":
         case "B": case "b":
@@ -212,7 +215,7 @@ class Typewriter {
         case "R": case "r":
         case "T": case "t":
             this.printChar(key);
-            result = await p.receiveKeyboardCode(-(key.charCodeAt(0) & 0x7F));
+            result = await p.receiveKeyboardCode(-key.charCodeAt(0));
             break;
         case "Enter":
             this.printNewLine();
@@ -269,6 +272,7 @@ class Typewriter {
                 if (await this.processKeystroke(ev.key) == 1) {
                     this.readEnabled = false;
                 }
+                break;
             case "Backspace":
                 ev.preventDefault();
                 ev.stopPropagation();
@@ -301,6 +305,7 @@ class Typewriter {
                     }
                     break;
                 }
+                break;
             }
         }
     }
@@ -320,6 +325,11 @@ class Typewriter {
             break;
         }
     }
+
+
+    /*******************************************************************
+    *  The Type-O-Matic                                                *
+    *******************************************************************/
 
     /**************************************/
     openTypeOMaticPanel() {
@@ -384,7 +394,7 @@ class Typewriter {
             this.tomMeter.value = this.tomLength - this.tomIndex;
             if (this.tomIndex >= this.tomLength) {
                 typing = false;
-                this.closeTypeOMaticPanel()
+                this.closeTypeOMaticPanel();
             } else if (this.tomPaused) {
                 typing = false;
             }
@@ -637,14 +647,10 @@ class Typewriter {
             this.menuOpen();
             break;
         case "TypewriterExtractBtn":
-            if (this.ready) {
-                this.extractPaper();
-            }
+            this.extractPaper();
             break;
         case "TypewriterPrintBtn":
-            if (this.ready) {
-                this.platen.contentWindow.print();
-            }
+            this.platen.contentWindow.print();
             break;
         case "TypewriterSaveBtn":
             this.savePaper();
@@ -663,6 +669,7 @@ class Typewriter {
         /* Shuts down the device */
 
         this.closeTypeOMaticPanel();
+        this.menuClose();
         this.$$("FrontPanel").removeEventListener("keydown", this.boundPanelKeydown, false);
         this.$$("FrontPanel").removeEventListener("keyup", this.boundPanelKeyup, false);
         this.$$("FrontPanel").removeEventListener("paste", this.boundPanelPaste, true);

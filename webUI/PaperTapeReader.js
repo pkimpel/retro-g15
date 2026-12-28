@@ -93,7 +93,6 @@ class PaperTapeReader {
         this.tapeSupplyBar = $$("PRTapeSupplyBar");
         this.timer = new Util.Timer();
         this.boundFileSelectorChange = this.fileSelectorChange.bind(this);
-        this.boundRewindButtonClick = this.rewindButtonClick.bind(this);
         this.boundUnloadButtonClick = this.unloadButtonClick.bind(this);
 
         this.framePeriod = 0;                           // reader speed, ms/frame
@@ -102,7 +101,6 @@ class PaperTapeReader {
         this.clear();                                   // creates additional instance variables
 
         $$("PRFileSelector").addEventListener("change", this.boundFileSelectorChange);
-        $$("PRRewindBtn").addEventListener("click", this.boundRewindButtonClick);
         $$("PRUnloadBtn").addEventListener("click", this.boundUnloadButtonClick);
         $$("PRUnloadCaption").addEventListener("click", this.boundUnloadButtonClick);
     }
@@ -153,16 +151,7 @@ class PaperTapeReader {
         this.bufIndex = 0;
         this.setBlockNr(0);
         this.$$("PRFileSelector").value = null; // reset the control so the same file can be reloaded
-        this.$$("PRFormatSelect").selectedIndex = 0     // default to Auto
-    }
-
-    /**************************************/
-    rewindButtonClick(ev) {
-        /* Rewinds the tape in response to the REWIND button */
-
-        if (this.ready && !this.busy) {
-            this.rewind();
-        }
+        this.$$("PRFormatSelect").selectedIndex = 0;    // default to Auto
     }
 
     /**************************************/
@@ -178,7 +167,8 @@ class PaperTapeReader {
     stripComments(buf) {
         /* Strips "#" comments from a text buffer, returning a new buffer */
 
-        return buf.replace(PaperTapeReader.commentRex, "").replace(PaperTapeReader.newLineRex, "");
+        return buf.replace(PaperTapeReader.commentRex, "")
+                  .replace(PaperTapeReader.newLineRex, "");
     }
 
     /**************************************/
@@ -193,14 +183,15 @@ class PaperTapeReader {
         if (!this.buffer) {
             this.buffer = new Uint8Array(imageLength);
             bufIndex = bufLength = 0;
+        } else if (bufIndex >= bufLength) {
+            bufIndex = bufLength = 0;
         }
 
-        if (this.buffer.length - bufLength < imageLength) {
+        if (this.buffer.length < bufLength + imageLength) {
             // Not enough room in the current buffer, so resize it
             const oldBuf = this.buffer;
             this.buffer = new Uint8Array(bufLength + imageLength);
             this.buffer.set(oldBuf, 0);
-            bufLength += imageLength;
         }
 
         this.bufIndex = bufIndex;
@@ -216,7 +207,7 @@ class PaperTapeReader {
         const imageLength = image.length;
         let bufLength = this.bufLength;
 
-        console.debug("loadAsPT");
+        console.debug("loadAsPTR");
         this.prepareBuffer(imageLength);
         bufLength = this.bufLength;
 
@@ -238,7 +229,7 @@ class PaperTapeReader {
         const imageLength = image.length;
         let bufLength = this.bufLength;
 
-        console.debug("loadAsPTR");
+        console.debug("loadAsPT");
         this.prepareBuffer(imageLength);
         bufLength = this.bufLength;
 
@@ -381,7 +372,6 @@ class PaperTapeReader {
             if (x >= bufLength) {       // end of buffer
                 this.canceled = false;
                 result = eob = true;    // just quit and leave the I/O hanging
-                break;
             } else {
                 code = this.buffer[x];
                 ++x;
@@ -526,7 +516,6 @@ class PaperTapeReader {
 
         this.timer.clear();
         this.$$("PRFileSelector").removeEventListener("change", this.boundFileSelectorChange);
-        this.$$("PRRewindBtn").removeEventListener("click", this.boundRewindButtonClick);
         this.$$("PRUnloadBtn").removeEventListener("click", this.boundUnloadButtonClick);
         this.$$("PRUnloadCaption").removeEventListener("click", this.boundUnloadButtonClick);
     }

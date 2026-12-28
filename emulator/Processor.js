@@ -1927,7 +1927,7 @@ class Processor {
                 }
 
                 if (!this.canceledIO) {
-                    await this.drum.ioWaitFor(Util.longLineSize*2);         // delay two extra drum cycles
+                    await this.drum.ioWaitFor(Util.longLineSize*2);     // delay two extra drum cycles
                 }
 
                 if (this.canceledIO) {

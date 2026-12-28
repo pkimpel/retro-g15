@@ -161,8 +161,9 @@ class Drum {
 
     /**************************************/
     startTiming() {
-        /* Initializes the drum and emulation timing. The Math.max() is used
-        to compensate for many browsers limiting the precision of
+        /* Initializes the drum and emulation timing by using real-world time
+        to determine the current rotational position of the drum. Math.floor()
+        is used to compensate for many browsers limiting the precision of
         performance.now() to one millisecond, which can make real time appear
         to go backwards */
 

@@ -224,6 +224,8 @@ class PaperTapePunch {
         constructs a link to cause the URL to be "downloaded" to the local
         device */
 
+        // Eventually btoaUint8() should be replaced with ArrayBuffer.toBase64().
+
         const url = "data:application/octet-stream;base64," +
                     this.btoaUint8(this.buffer, 0, this.bufLength);
         const hiddenLink = this.doc.createElement("a");
@@ -244,6 +246,8 @@ class PaperTapePunch {
         for (let x=0; x<len; ++x) {     // reverse channel bits in each byte
             image[x] = IOCodes.rev5Bits[buf[x]];
         }
+
+        // Eventually btoaUint8() should be replaced with ArrayBuffer.toBase64().
 
         const url = "data:application/octet-stream;base64," +
                     this.btoaUint8(image, 0, len);
@@ -365,6 +369,7 @@ class PaperTapePunch {
     shutDown() {
         /* Shuts down the device */
 
+        this.menuClose();
         this.$$("PTUnloadBtn").removeEventListener("click", this.boundMenuClick);
         this.$$("PTUnloadCaption").removeEventListener("click", this.boundMenuClick);
     }

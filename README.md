@@ -1,4 +1,4 @@
-# retro-g15
+# retro-g15 Emulator
 
 The Bendix G-15 was a mid-1950s, binary, vacuum-tube, drum-memory computer system. The system was designed by Harry Huskey for Bendix during 1952-1953, while at Wayne State University in Detroit, Michigan. It was first available to customers as the G-15A in 1956. The better-known G-15D was released in 1957.
 

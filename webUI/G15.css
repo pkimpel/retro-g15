@@ -173,9 +173,10 @@ H1 {
     font-size:          9pt;
     line-height:        100%;
     vertical-align:     middle;
+    transform:          translate(0, -50%);
     background-color:   white;
     border:             2px solid #999;
-    transform:          translate(0, -50%)}
+    box-shadow:         2px 2px 2px $CCC}
 #PTPunchRunBtn.punchingLeader {
     color:              white;
     background-color:   red}
@@ -200,18 +201,6 @@ H1 {
     left:               124px;
     right:              0;
     color:              white}
-#PRRewindCaption {
-    display:            none;           /* for now... */
-    position:           absolute;
-    top:                4px;
-    right:              52px;
-    text-align:         right}
-#PRRewindBtn {
-    display:            none;           /* for now... */
-    position:           absolute;
-    top:                -2px;
-    right:              24px}
-
 #PRUnloadCaption {
     position:           absolute;
     top:                26px;
@@ -224,10 +213,11 @@ H1 {
 
 #PRTapeSupplyBar {
     position:           absolute;
-    top:                24px;
+    top:                32px;
     left:               60px;
     width:              calc(100% - 144px);
-    height:             16px}
+    height:             16px;
+    transform:          translate(0, -50%)}
 
 #PRBlockNrDiv {
     position:           absolute;
